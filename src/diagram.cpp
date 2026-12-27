@@ -113,7 +113,7 @@ void Diagram::generate(QString& modelName, const QString& filePath, QDomElement&
         if (Cut.toElement().attribute("vertice2") == " ")
             painter.drawText(p2, rowY, bx, by, 0, Cut.toElement().attribute("vertice2"), &bounds);
         else
-            painter.drawText(p2, rowY, bx, by, 0, Cut.toElement().attribute("vertice2") + "\260", &bounds);
+            painter.drawText(p2, rowY, bx, by, 0, Cut.toElement().attribute("vertice2") + QStringLiteral("°"), &bounds);
 
         painter.drawText(p3, rowY, bx, by, 0, Cut.toElement().attribute("vertice3"), &bounds);
 
@@ -129,7 +129,7 @@ void Diagram::generate(QString& modelName, const QString& filePath, QDomElement&
         if (Cut.toElement().attribute("vertice2") == " ")
             painter.drawText(c2, rowY, bx, by, 0, Cut.toElement().attribute("vertice2"), &bounds);
         else
-            painter.drawText(c2, rowY, bx, by, 0, Cut.toElement().attribute("vertice2") + "\260", &bounds);
+            painter.drawText(c2, rowY, bx, by, 0, Cut.toElement().attribute("vertice2") + QStringLiteral("°"), &bounds);
 
         painter.drawText(c3, rowY, bx, by, 0, Cut.toElement().attribute("vertice3"), &bounds);
 
@@ -247,8 +247,8 @@ void Diagram::generate(QString& modelName, const QString& filePath, QDomElement&
     painter.drawText(ax2, 2730, bx, by, 0, "Modelo:  " + modelName, &bounds);
     painter.drawText(ax2, 2780, bx, by, 0, "Identificação:  " + root.firstChild().firstChild().nextSiblingElement("GemIdentity").toElement().text(), &bounds);
     painter.drawText(ax2, 2830, bx, by, 0, "Peso Gema Bruta:  " + root.firstChild().firstChild().nextSiblingElement("Weight").toElement().text() + " g", &bounds);
-    painter.drawText(ax2, 2880, bx, by, 0, "Ângulo Coroa:  " + modelRoot.firstChild().firstChild().nextSiblingElement("MeasuresPreform").firstChild().toElement().text() + "\260", &bounds);
-    painter.drawText(ax2, 2930, bx, by, 0, "Ângulo Pavilhão:  " + modelRoot.firstChild().firstChild().nextSiblingElement("MeasuresPreform").firstChild().nextSiblingElement("AnglePavilion").toElement().text() + "\260", &bounds);
+    painter.drawText(ax2, 2880, bx, by, 0, "Ângulo Coroa:  " + modelRoot.firstChild().firstChild().nextSiblingElement("MeasuresPreform").firstChild().toElement().text() + QStringLiteral("°"), &bounds);
+    painter.drawText(ax2, 2930, bx, by, 0, "Ângulo Pavilhão:  " + modelRoot.firstChild().firstChild().nextSiblingElement("MeasuresPreform").firstChild().nextSiblingElement("AnglePavilion").toElement().text() + QStringLiteral("°"), &bounds);
 
     painter.drawText(ax3, 2580, bx, by, 0, "Altura(H):  " + child.firstChild().nextSiblingElement("Measures").firstChild().nextSiblingElement("Preform").firstChild().nextSiblingElement("Total").toElement().text() + "mm", &bounds);
     painter.drawText(ax3, 2630, bx, by, 0, "Coroa(C):  " + child.firstChild().nextSiblingElement("Measures").firstChild().nextSiblingElement("Preform").firstChild().toElement().text() + "mm", &bounds);

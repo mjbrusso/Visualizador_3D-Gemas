@@ -1299,10 +1299,6 @@
    <property name="checked">
     <bool>true</bool>
    </property>
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/eixos.png</normaloff>:/Imagens/Icones/eixos.png</iconset>
-   </property>
    <property name="text">
     <string>Mostrar Eixos</string>
    </property>
@@ -1320,10 +1316,6 @@
    </property>
   </action>
   <action name="actionOpenGem">
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/open.png</normaloff>:/Imagens/Icones/open.png</iconset>
-   </property>
    <property name="text">
     <string>Abrir Gema</string>
    </property>
@@ -1350,10 +1342,6 @@
    </property>
   </action>
   <action name="actionCloseGem">
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/open.png</normaloff>:/Imagens/Icones/open.png</iconset>
-   </property>
    <property name="text">
     <string>Fechar Gema</string>
    </property>
@@ -1362,10 +1350,6 @@
    </property>
   </action>
   <action name="actionExit">
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/sair.png</normaloff>:/Imagens/Icones/sair.png</iconset>
-   </property>
    <property name="text">
     <string>Sair</string>
    </property>
@@ -1380,10 +1364,6 @@
    <property name="checked">
     <bool>false</bool>
    </property>
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/zoom_out.png</normaloff>:/Imagens/Icones/zoom_out.png</iconset>
-   </property>
    <property name="text">
     <string>Aproximar</string>
    </property>
@@ -1395,10 +1375,6 @@
    </property>
   </action>
   <action name="actionZoomOut">
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/zoom_in.png</normaloff>:/Imagens/Icones/zoom_in.png</iconset>
-   </property>
    <property name="text">
     <string>Afastar</string>
    </property>
@@ -1415,10 +1391,6 @@
    </property>
    <property name="checked">
     <bool>false</bool>
-   </property>
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/solid.png</normaloff>:/Imagens/Icones/solid.png</iconset>
    </property>
    <property name="text">
     <string>Sólido</string>
@@ -1446,10 +1418,6 @@
    <property name="checked">
     <bool>false</bool>
    </property>
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/point.png</normaloff>:/Imagens/Icones/point.png</iconset>
-   </property>
    <property name="text">
     <string>Pontos</string>
    </property>
@@ -1476,10 +1444,6 @@
    <property name="checked">
     <bool>false</bool>
    </property>
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/wireframe.png</normaloff>:/Imagens/Icones/wireframe.png</iconset>
-   </property>
    <property name="text">
     <string>Arame</string>
    </property>
@@ -1500,10 +1464,6 @@
    <property name="checked">
     <bool>false</bool>
    </property>
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/solid_wire.png</normaloff>:/Imagens/Icones/solid_wire.png</iconset>
-   </property>
    <property name="text">
     <string>Sólido/Arame</string>
    </property>
@@ -1521,10 +1481,6 @@
    </property>
   </action>
   <action name="actionResetView">
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/new.png</normaloff>:/Imagens/Icones/new.png</iconset>
-   </property>
    <property name="text">
     <string>Restaurar</string>
    </property>
@@ -1567,10 +1523,6 @@
    <property name="checkable">
     <bool>false</bool>
    </property>
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/icone_pdf.png</normaloff>:/Imagens/Icones/icone_pdf.png</iconset>
-   </property>
    <property name="text">
     <string>Gerar Diagrama</string>
    </property>
@@ -1598,10 +1550,6 @@
    <property name="checkable">
     <bool>false</bool>
    </property>
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/Cor_gema.png</normaloff>:/Imagens/Icones/Cor_gema.png</iconset>
-   </property>
    <property name="text">
     <string>Cor da Gema</string>
    </property>
@@ -1613,10 +1561,6 @@
    <property name="checkable">
     <bool>false</bool>
    </property>
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/Cor_preforma.png</normaloff>:/Imagens/Icones/Cor_preforma.png</iconset>
-   </property>
    <property name="text">
     <string>Cor da Pré-Forma</string>
    </property>
@@ -1625,10 +1569,6 @@
    </property>
   </action>
   <action name="actionColorModel">
-   <property name="icon">
-    <iconset>
-     <normaloff>:/Imagens/Icones/Cor_modelo.png</normaloff>:/Imagens/Icones/Cor_modelo.png</iconset>
-   </property>
    <property name="text">
     <string>Cor do Modelo de Lapidação</string>
    </property>

@@ -43,7 +43,8 @@
 #define APP_VERSION "2.0"
 #endif
 
-namespace {
+namespace
+{
 
 QFrame* makeCardFrame(QWidget* parent = nullptr)
 {
@@ -307,10 +308,10 @@ QWidget* AboutVisualizador::buildProjectTab()
 }
 
 QWidget* AboutVisualizador::makeInstitutionCard(const QString& logoPath,
-                                                const QString& name,
-                                                const QString& subtitle,
-                                                const QString& url,
-                                                QWidget* parent)
+    const QString& name,
+    const QString& subtitle,
+    const QString& url,
+    QWidget* parent)
 {
     auto* card = makeCardFrame(parent);
     auto* layout = new QHBoxLayout(card);
@@ -366,17 +367,17 @@ QWidget* AboutVisualizador::buildInstitutionsTab()
     execGrid->setSpacing(10);
     execGrid->addWidget(
         makeInstitutionCard(QStringLiteral(":/Imagens/upf.png"),
-                            tr("UPF"),
-                            tr("Universidade de Passo Fundo (executora)"),
-                            QStringLiteral("https://www.upf.br"),
-                            page),
+            tr("UPF"),
+            tr("Universidade de Passo Fundo (executora)"),
+            QStringLiteral("https://www.upf.br"),
+            page),
         0, 0);
     execGrid->addWidget(
         makeInstitutionCard(QStringLiteral(":/Imagens/ufrgs.png"),
-                            tr("UFRGS"),
-                            tr("Universidade Federal do Rio Grande do Sul (co-executora)"),
-                            QStringLiteral("https://www.ufrgs.br"),
-                            page),
+            tr("UFRGS"),
+            tr("Universidade Federal do Rio Grande do Sul (co-executora)"),
+            QStringLiteral("https://www.ufrgs.br"),
+            page),
         0, 1);
     layout->addLayout(execGrid);
 
@@ -385,31 +386,31 @@ QWidget* AboutVisualizador::buildInstitutionsTab()
     finGrid->setSpacing(10);
     finGrid->addWidget(
         makeInstitutionCard(QStringLiteral(":/Imagens/sebrae.png"),
-                            tr("SEBRAE"),
-                            tr("Serviço Brasileiro de Apoio às Micro e Pequenas Empresas"),
-                            QStringLiteral("https://www.sebrae.com.br"),
-                            page),
+            tr("SEBRAE"),
+            tr("Serviço Brasileiro de Apoio às Micro e Pequenas Empresas"),
+            QStringLiteral("https://www.sebrae.com.br"),
+            page),
         0, 0);
     finGrid->addWidget(
         makeInstitutionCard(QStringLiteral(":/Imagens/mct.png"),
-                            tr("MCT"),
-                            tr("Ministério da Ciência e Tecnologia"),
-                            QStringLiteral("https://www.gov.br/mcti"),
-                            page),
+            tr("MCT"),
+            tr("Ministério da Ciência e Tecnologia"),
+            QStringLiteral("https://www.gov.br/mcti"),
+            page),
         0, 1);
     finGrid->addWidget(
         makeInstitutionCard(QStringLiteral(":/Imagens/finep.png"),
-                            tr("FINEP"),
-                            tr("Financiadora de Estudos e Projetos"),
-                            QStringLiteral("https://www.finep.gov.br"),
-                            page),
+            tr("FINEP"),
+            tr("Financiadora de Estudos e Projetos"),
+            QStringLiteral("https://www.finep.gov.br"),
+            page),
         1, 0);
     finGrid->addWidget(
         makeInstitutionCard(QStringLiteral(":/Imagens/cnpq.png"),
-                            tr("CNPq"),
-                            tr("Conselho Nacional de Desenvolvimento Científico e Tecnológico"),
-                            QStringLiteral("https://www.gov.br/cnpq"),
-                            page),
+            tr("CNPq"),
+            tr("Conselho Nacional de Desenvolvimento Científico e Tecnológico"),
+            QStringLiteral("https://www.gov.br/cnpq"),
+            page),
         1, 1);
     layout->addLayout(finGrid);
 
@@ -476,48 +477,48 @@ QWidget* AboutVisualizador::buildTeamTab()
     };
 
     addGroupCard(tr("Coordenação"), {
-        { tr("Prof. Dr. Juliano Tonezer da Silva"), tr("UPF · tonezer@upf.br") },
-        { tr("Prof. Dr. Léo Afraneo Hartmann"), tr("UFRGS · leo.hartmann@ufrgs.br") },
-    });
+                                        { tr("Prof. Dr. Juliano Tonezer da Silva"), tr("UPF · tonezer@upf.br") },
+                                        { tr("Prof. Dr. Léo Afraneo Hartmann"), tr("UFRGS · leo.hartmann@ufrgs.br") },
+                                    });
 
     addGroupCard(tr("Professores — Universidade de Passo Fundo"), {
-        { tr("Prof. Ms. Alexandre Lazaretti Zanatta"), tr("Computação") },
-        { tr("Prof. Dr. Carlos Amaral Holbig"), tr("Computação") },
-        { tr("Prof. Ms. Evandro Luís Viapiana"), tr("Computação") },
-        { tr("Prof. Dr. Juliano Tonezer da Silva"), tr("Computação") },
-        { tr("Prof. Dr. Marco Antônio Sandini Trentin"), tr("Computação") },
-        { tr("Prof. Ms. Marcos José Brusso"), tr("Computação") },
-        { tr("Prof. Dr. Nilson Luiz Masiero"), tr("Engenharia Mecânica") },
-    });
+                                                                      { tr("Prof. Ms. Alexandre Lazaretti Zanatta"), tr("Computação") },
+                                                                      { tr("Prof. Dr. Carlos Amaral Holbig"), tr("Computação") },
+                                                                      { tr("Prof. Ms. Evandro Luís Viapiana"), tr("Computação") },
+                                                                      { tr("Prof. Dr. Juliano Tonezer da Silva"), tr("Computação") },
+                                                                      { tr("Prof. Dr. Marco Antônio Sandini Trentin"), tr("Computação") },
+                                                                      { tr("Prof. Ms. Marcos José Brusso"), tr("Computação") },
+                                                                      { tr("Prof. Dr. Nilson Luiz Masiero"), tr("Engenharia Mecânica") },
+                                                                  });
 
     addGroupCard(tr("Professores — Universidade Federal do Rio Grande do Sul"), {
-        { tr("Prof. Dr. Léo Afraneo Hartmann"), tr("Instituto de Geociências") },
-        { tr("Prof. Dr. Pedro Luiz Juchem"), tr("Instituto de Geociências") },
-        { tr("Prof. Dr. João Batista da Paz Carvalho"), tr("Instituto de Matemática") },
-        { tr("Prof. Dr. Julio Cesar Ruiz Claeyssen"), tr("Instituto de Matemática") },
-    });
+                                                                                    { tr("Prof. Dr. Léo Afraneo Hartmann"), tr("Instituto de Geociências") },
+                                                                                    { tr("Prof. Dr. Pedro Luiz Juchem"), tr("Instituto de Geociências") },
+                                                                                    { tr("Prof. Dr. João Batista da Paz Carvalho"), tr("Instituto de Matemática") },
+                                                                                    { tr("Prof. Dr. Julio Cesar Ruiz Claeyssen"), tr("Instituto de Matemática") },
+                                                                                });
 
     addGroupCard(tr("Bolsistas — Iniciação Tecnológica Industrial"), {
-        { tr("Álvaro Postal"), tr("Ciência da Computação · 04/2008–08/2009") },
-        { tr("Carlos Edmundo de Abreu e Lima Ipar"), tr("Eng. Mecânica · 04/2008–08/2009") },
-        { tr("Cassia Cris Beckel"), tr("Matemática · 04/2009–08/2009") },
-        { tr("Gildomar Borges Severo"), tr("Ciência da Computação · 03/2008–12/2008") },
-        { tr("Henrique Becker"), tr("Ciência da Computação · 05/2009–08/2009") },
-        { tr("Jonnas Fonini"), tr("Ciência da Computação · 05/2009–08/2009") },
-        { tr("Matheus Lermen"), tr("Eng. de Produção Mecânica · 05/2009–") },
-        { tr("Victor Billy da Silva"), tr("Ciência da Computação · 03/2009–") },
-    });
+                                                                         { tr("Álvaro Postal"), tr("Ciência da Computação · 04/2008–08/2009") },
+                                                                         { tr("Carlos Edmundo de Abreu e Lima Ipar"), tr("Eng. Mecânica · 04/2008–08/2009") },
+                                                                         { tr("Cassia Cris Beckel"), tr("Matemática · 04/2009–08/2009") },
+                                                                         { tr("Gildomar Borges Severo"), tr("Ciência da Computação · 03/2008–12/2008") },
+                                                                         { tr("Henrique Becker"), tr("Ciência da Computação · 05/2009–08/2009") },
+                                                                         { tr("Jonnas Fonini"), tr("Ciência da Computação · 05/2009–08/2009") },
+                                                                         { tr("Matheus Lermen"), tr("Eng. de Produção Mecânica · 05/2009–") },
+                                                                         { tr("Victor Billy da Silva"), tr("Ciência da Computação · 03/2009–") },
+                                                                     });
 
     addGroupCard(tr("Bolsistas — Desenvolvimento Tecnológico Industrial"), {
-        { tr("Alaerti Dalbosco"), tr("Ciência da Computação · 05/2009–08/2009") },
-        { tr("Eduardo Presser de Souza"), tr("Desenho Industrial · 03/2009–") },
-        { tr("Jonas Augusto Prediger"), tr("Ciência da Computação · 05/2009–") },
-        { tr("Rafael Machado Comin"), tr("Ciência da Computação · 03/2008–03/2009") },
-    });
+                                                                               { tr("Alaerti Dalbosco"), tr("Ciência da Computação · 05/2009–08/2009") },
+                                                                               { tr("Eduardo Presser de Souza"), tr("Desenho Industrial · 03/2009–") },
+                                                                               { tr("Jonas Augusto Prediger"), tr("Ciência da Computação · 05/2009–") },
+                                                                               { tr("Rafael Machado Comin"), tr("Ciência da Computação · 03/2008–03/2009") },
+                                                                           });
 
     addGroupCard(tr("Serviços de Terceiros (Pessoa Jurídica)"), {
-        { tr("Infosoft Informática LTDA"), QStringLiteral("http://infosoft.inf.br") },
-    });
+                                                                    { tr("Infosoft Informática LTDA"), QStringLiteral("http://infosoft.inf.br") },
+                                                                });
 
     layout->addStretch(1);
     return wrapScrollable(page, this);
