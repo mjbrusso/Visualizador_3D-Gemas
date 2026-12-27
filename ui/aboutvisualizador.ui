@@ -18,7 +18,7 @@
   </property>
   <property name="windowIcon">
    <iconset resource="../resources/resources.qrc">
-    <normaloff>:/Imagens/Icones/new.png</normaloff>:/Imagens/Icones/new.png</iconset>
+    <normaloff>:/Imagens/new.png</normaloff>:/Imagens/new.png</iconset>
   </property>
   <property name="autoFillBackground">
    <bool>true</bool>

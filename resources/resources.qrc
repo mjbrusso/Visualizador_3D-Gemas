@@ -2,13 +2,11 @@
     <qresource prefix="/">
         <file>../Imagens/cnpq.png</file>
         <file>../Imagens/ctp.png</file>
-        <file>../Imagens/Diagram/Logo.png</file>
-        <file>../Imagens/Diagram/Quadro.png</file>
-        <file>../Imagens/Diagram/Quadro_preforma.png</file>
         <file>../Imagens/finep.png</file>
-        <file>../Imagens/Icones/new.png</file>
+        <file>../Imagens/Logo.png</file>
         <file>../Imagens/MCT.png</file>
         <file>../Imagens/mct.png</file>
+        <file>../Imagens/new.png</file>
         <file>../Imagens/sebrae.png</file>
         <file>../Imagens/ufrgs.png</file>
         <file>../Imagens/upf.png</file>
