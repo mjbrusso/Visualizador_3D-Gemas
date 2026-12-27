@@ -25,12 +25,14 @@
 #include <QApplication>
 #include <QFileInfo>
 #include <QSplashScreen>
+#include <QStyleFactory>
 #include <QTranslator>
 
 
 int main(int argc, char** argv)
 {
     QApplication app(argc, argv);
+    QApplication::setStyle(QStringLiteral("Fusion"));
     const QString appDir = QApplication::applicationDirPath();
     const QString projectDir = QDir(appDir).absoluteFilePath("..");
 

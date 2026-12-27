@@ -26,8 +26,7 @@
 //
 //  Autores: Alexandre Lazaretti Zanatta, Álvaro Postal, Evandro Luis Viapiana, Eduardo Presser de Souza, Gildomar Borges Severo, Juliano Tonezer da Silva, Léo Afraneo Hartmann, Marcos José Brusso, Pedro Luiz Juchem, Victor Billy da Silva.
 
-#ifndef MAINWINDOWIMPL_H
-#define MAINWINDOWIMPL_H
+#pragma once
 
 //
 #include "object3d.hpp"
@@ -57,9 +56,9 @@
 #include <vector>
 
 //-----------------------------------------
-#include "aboutVisualizador.hpp"
+#include "aboutvisualizador.hpp"
 #include "diagram.hpp"
-#include "winaboutimpl.hpp"
+#include "gemwidgets.hpp"
 #include <QColor>
 #include <QColorDialog>
 #ifdef WIN32
@@ -79,66 +78,68 @@ public:
     void loadXml(QString path);
 
 private:
-    Object3D stone;
-    Object3D model;
-    Object3D preShape;
-    std::vector<Object3D> preForma;
-    std::vector<Object3D> modeloLap;
+    Object3D stone_;
+    Object3D model_;
+    Object3D preShape_;
+    std::vector<Object3D> preShapes_;
+    std::vector<Object3D> cuttingModels_;
 
-    Point3D positionInicialStone, angleInicialStone;
-    winAboutImpl sobre;
-    AboutVisualizador sobreVisaulizador;
+    Point3D initialStonePosition_;
+    Point3D initialStoneAngle_;
+    AboutVisualizador aboutDialog_;
 
-    QDomDocument doc;
-    QDomElement root;
-    QDomNode child;
-    QString modelo;
-    int index;
-    bool open;
+    QDomDocument doc_;
+    QDomElement root_;
+    QDomNode child_;
+    QString modelName_;
+    int index_ = 0;
+    bool open_ = false;
 
-    void EnableComponent(bool flag);
+    void enableComponent(bool flag);
     void wheelEvent(QWheelEvent* event);
 
-    void ShowProperties(QDomNode& node);
+    void showProperties(QDomNode& node);
     void setModel(Object3D newModel);
     void chooseFile(QString filter);
     QString getDiagramSaveFilePath(bool& openAfterSave);
-    Object3D getStone();
-    Object3D getModel();
     void updateCam();
 
-    void getPositionStoneInicial();
-    void setPositionStoneInicial();
-    void getAngleStoneInicial();
-    void setAngleStoneInicial();
+    void captureInitialStonePosition();
+    void restoreInitialStonePosition();
+    void captureInitialStoneAngle();
+    void restoreInitialStoneAngle();
     void rotateStone();
     void translateStone();
-    void trocarObjeto();
+    void switchObject();
+    void applyTheme();
+    void applyIcons();
+    void setYield(const QString& rawPercent);
+    void ensureAtLeastOneView(QPushButton* clicked);
+    GemTheme theme_;
 
 private slots:
-    void on_actionAbrir_Gema_triggered();
-    void on_actionMostrar_Eixos_triggered();
+    void on_actionOpenGem_triggered();
+    void on_actionShowAxes_triggered();
     void on_treeWidgetModels_itemSelectionChanged();
-    void on_actionSair_triggered();
+    void on_actionExit_triggered();
     void on_actionZoom_triggered();
     void on_actionPoint_triggered();
-    void on_actionSolida_Wiframe_triggered();
+    void on_actionSolidWireframe_triggered();
     void on_actionWireframe_triggered();
     void on_actionSolid_triggered();
-    void on_actionRestaurar_triggered();
+    void on_actionResetView_triggered();
     void on_sliderAlpha_valueChanged(int value);
     void on_viewerTabWidget_currentChanged(int index);
-    void on_geraDiagrama_triggered();
+    void on_actionGenerateDiagram_triggered();
     void on_actionAbout_triggered();
     void on_actionAboutQT_triggered();
     void on_actionColorGem_triggered();
     void on_actionColorPreshape_triggered();
-    void on_checkBoxGema_clicked();
-    void on_checkBoxPreForma_clicked();
-    void on_checkBoxModelo_clicked();
-    void on_actionColorModelo_triggered();
-    void on_actionAboutVisaulizador_triggered();
-    void on_actionZoomMenos_triggered();
-    void on_actionFechar_Gema_triggered();
+    void on_checkBoxGem_clicked();
+    void on_checkBoxPreShape_clicked();
+    void on_checkBoxModel_clicked();
+    void on_actionColorModel_triggered();
+    void on_actionAboutApp_triggered();
+    void on_actionZoomOut_triggered();
+    void on_actionCloseGem_triggered();
 };
-#endif

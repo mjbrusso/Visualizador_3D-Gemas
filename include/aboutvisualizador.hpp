@@ -1,8 +1,8 @@
 /**
  *
  * Arquivo:   aboutVisualizador.hpp
- * Descricao: Dialog com informacoes sobre o software visualizador 3D-Gemas
- * Versao:    1.0
+ * Descricao: Dialog unificado "Sobre o Visualizador 3D-Gemas" (v2.0)
+ * Versao:    2.0
  * Autores:   Projeto 3D-Gemas
  *
  **/
@@ -26,21 +26,50 @@
 //
 // Autores: Alexandre Lazaretti Zanatta, Álvaro Postal, Evandro Luis Viapiana, Eduardo Presser de Souza, Gildomar Borges Severo, Juliano Tonezer da Silva, Léo Afraneo Hartmann, Marcos José Brusso, Pedro Luiz Juchem, Victor Billy da Silva.
 
-#ifndef ABOUTVISUALIZADOR_H
-#define ABOUTVISUALIZADOR_H
+#pragma once
 
-//
-#include "ui_aboutvisualizador.h"
+#include "gemwidgets.hpp"
 #include <QDialog>
+#include <QList>
 
-class AboutVisualizador : public QDialog, public Ui::Form {
+class QLabel;
+class QTabWidget;
 
+class AboutVisualizador : public QDialog {
     Q_OBJECT
 
 public:
-    AboutVisualizador(QWidget* parent = nullptr, Qt::WindowFlags f = Qt::WindowFlags());
+    explicit AboutVisualizador(QWidget* parent = nullptr, Qt::WindowFlags f = Qt::WindowFlags());
 
-private slots:
-    void on_btnOk_clicked();
+    void setTheme(const GemTheme& theme);
+    void setCurrentTab(int index);
+
+private:
+    struct LinkEntry {
+        QLabel* label;
+        QString url;
+        QString text;
+    };
+
+    QWidget* buildHeader();
+    QWidget* buildAboutTab();
+    QWidget* buildProjectTab();
+    QWidget* buildInstitutionsTab();
+    QWidget* buildTeamTab();
+    QWidget* buildLicenseTab();
+    QWidget* buildFooter();
+
+    QLabel* makeSectionTitle(const QString& text, QWidget* parent = nullptr);
+    QLabel* makeLinkLabel(const QString& url, const QString& text, QWidget* parent = nullptr);
+    QWidget* makeInstitutionCard(const QString& logoPath,
+                                 const QString& name,
+                                 const QString& subtitle,
+                                 const QString& url,
+                                 QWidget* parent = nullptr);
+    void updateLinkStyles();
+
+    QLabel* headerIconLabel_ = nullptr;
+    QTabWidget* tabWidget_ = nullptr;
+    QList<LinkEntry> links_;
+    GemTheme theme_;
 };
-#endif

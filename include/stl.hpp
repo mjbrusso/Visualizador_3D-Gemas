@@ -26,8 +26,7 @@
 //
 //  Autores: Alexandre Lazaretti Zanatta, Álvaro Postal, Evandro Luis Viapiana, Eduardo Presser de Souza, Gildomar Borges Severo, Juliano Tonezer da Silva, Léo Afraneo Hartmann, Marcos José Brusso, Pedro Luiz Juchem, Victor Billy da Silva.
 
-#ifndef STL_H
-#define STL_H
+#pragma once
 
 //
 #include "face.hpp"
@@ -48,4 +47,3 @@ class STL {
 public:
     static Face* loadFaces(QString fileName, GLint& numFaces);
 };
-#endif

@@ -24,31 +24,27 @@
 #include "stl.hpp"
 #include <qmessagebox.h>
 
-using namespace std;
-
 Face* STL::loadFaces(QString fileName, GLint& numFaces)
 {
-    GLint cont = 0;
+    GLint index = 0;
     Face *faces = 0, facesDisk;
 
     QFile file(fileName); // aponta o file para o endereço  contido na varialvel fileName.
-    file.open(QIODevice::ReadOnly); // abre o arquivo para somente leitura
-
-    if (file.exists() && file.isOpen()) {
+    if (file.exists() && file.open(QIODevice::ReadOnly)) {
         file.seek(80); // pula ou 80 primeiros bit
         file.read(reinterpret_cast<char*>(&numFaces), sizeof(numFaces));
         faces = new Face[numFaces];
         while (file.read(reinterpret_cast<char*>(&facesDisk), sizeof(facesDisk)) >= 1) {
-            faces[cont] = facesDisk;
+            faces[index] = facesDisk;
 
-            cont++;
+            index++;
             // pula os dois próximos bytes
             file.seek(file.pos() + 2);
         }
         file.close();
     } else {
-        cerr << "\n\n Nao pode abrir a Gema: \n\n"
-             << fileName.toStdString() << std::endl;
+        std::cerr << "\n\n Nao pode abrir a Gema: \n\n"
+                  << fileName.toStdString() << std::endl;
         exit(1);
     }
 

@@ -26,12 +26,12 @@
 //
 //  Autores: Alexandre Lazaretti Zanatta, Álvaro Postal, Evandro Luis Viapiana, Eduardo Presser de Souza, Gildomar Borges Severo, Juliano Tonezer da Silva, Léo Afraneo Hartmann, Marcos José Brusso, Pedro Luiz Juchem, Victor Billy da Silva.
 
-#ifndef WINDOWOPENGL_H
-#define WINDOWOPENGL_H
+#pragma once
 
 //
 #include "object3d.hpp"
 #include <GL/glu.h>
+#include <QMatrix4x4>
 #include <QOpenGLWidget>
 #include <QtGui>
 #include <QtOpenGL>
@@ -39,15 +39,15 @@
 
 //--Constantes
 #define NUMVISIONS 2
-#define PASSO 1
-#define PASSO2 5
+#define ZOOM_STEP 1
+#define ROTATE_STEP 5
 #define BEGINWIDTH 800
 #define BEGINHEIGHT 600
-#define LARGURA_VISOES 100
-#define ALTURA_VISOES 100
+#define PREVIEW_WIDTH 100
+#define PREVIEW_HEIGHT 100
 
 //--Structs
-struct typeVisions {
+struct TypeVisions {
     GLint XBegin; // posicao x inicial da viewport
     GLint width; // largura da viewport
     GLint YBegin; // posicao y inicial da viewport
@@ -55,7 +55,7 @@ struct typeVisions {
     GLint cam; // qual camera esta naquela visao
 };
 
-struct typeCam {
+struct TypeCam {
     GLint positionX; // posicao x da camera
     GLint positionY; // posicao y da camera
     GLint positionZ; // posicao z da camera
@@ -68,12 +68,12 @@ struct typeCam {
     GLfloat aspect; // relacao entre largura e altura
 };
 
-struct typeLight {
+struct TypeLight {
     GLfloat position[4]; // posicao da luz
-    GLfloat ambiente[4]; // cor da luz ambiente
-    GLfloat difusa[4]; // cor da luz difusa
-    GLfloat especular[4]; // cor da luz especular
-    GLfloat especularidade[4]; // especularidade
+    GLfloat ambient[4]; // cor da luz ambiente
+    GLfloat diffuse[4]; // cor da luz difusa
+    GLfloat specular[4]; // cor da luz especular
+    GLfloat specularReflectance[4]; // especularidade
 };
 
 class WindowOpenGL : public QOpenGLWidget {
@@ -86,24 +86,13 @@ public:
     void paintGL();
     void initializeGL();
     void resizeGL(int width, int height);
-    void desenha_eixos(void);
     void setChangeAxis(bool newAxis);
-    bool getChangeAxis();
-    void setChangeLight(GLint newChangeLight);
-    GLint getChangeLight();
-    void setChangePreview(GLint newChangePreview);
-    bool getChangePreview();
-    void setVision(typeVisions newVision);
-    typeVisions getVision();
-    void setTypeCam(typeCam newCam);
-    typeCam getCam();
-    void setTypeLight(typeLight newLight);
-    typeLight getLight();
+    [[nodiscard]] bool getChangeAxis() const;
     void setStone(Object3D* newStone);
-    Object3D* getStone();
+    [[nodiscard]] Object3D* getStone() const;
     void setModel(Object3D* newModel);
     void setPreShape(Object3D* newModel);
-    Object3D* getModel();
+    [[nodiscard]] Object3D* getModel() const;
     void setPosition(int newPosition);
     // void setCurrentObject(Object3D* newObject);
     void mouseMoveEvent(QMouseEvent* event);
@@ -112,17 +101,22 @@ public:
     void resetCamera();
     void definitionLighting();
 
+signals:
+    void orientationChanged(const QMatrix4x4& rotation);
+
 private:
-    bool changeAxis;
-    int position;
-    GLint changeLight, changePreview;
-    GLfloat xRotCam, yRotCam, zRotCam;
-    typeVisions vision[NUMVISIONS];
-    typeCam cam[NUMVISIONS];
-    typeLight light;
-    Object3D* stone;
-    Object3D* model;
-    Object3D* preShape;
-    QPoint lastPos;
+    bool changeAxis_ = true;
+    int position_ = 7;
+    GLfloat xRotCam_ = 0.0f;
+    GLfloat yRotCam_ = 0.0f;
+    GLfloat zRotCam_ = 0.0f;
+    TypeVisions vision_[NUMVISIONS] {};
+    TypeCam cam_[NUMVISIONS] {};
+    TypeLight light_ {};
+    Object3D* stone_ = nullptr;
+    Object3D* model_ = nullptr;
+    Object3D* preShape_ = nullptr;
+    QPoint lastPos_;
+    QMatrix4x4 lastOrientation_;
+    bool hasLastOrientation_ = false;
 };
-#endif

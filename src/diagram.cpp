@@ -23,17 +23,15 @@
 
 #include "diagram.hpp"
 
-using namespace std;
-
-void Diagram::generate(QString& modelo, const QString& filePath, QDomElement& root, QDomNode& child, QImage& img1, QImage& img2, QImage& img3, QImage& img4)
+void Diagram::generate(QString& modelName, const QString& filePath, QDomElement& root, QDomNode& child, QImage& img1, QImage& img2, QImage& img3, QImage& img4)
 {
     // QString printerName = "";
     QPrinter printer(QPrinter::HighResolution);
 
     // Gera e salvar o arquivo PDF
-    QString projeto = root.attribute("Name");
+    QString projectName = root.attribute("Name");
     // projeto.chop(4);
-    projeto.replace(" ", ""); // se houver espaço em branco ele tira e deixa sem espaço
+    projectName.replace(" ", ""); // se houver espaço em branco ele tira e deixa sem espaço
 
     QString outputFilePath = filePath;
     if (!outputFilePath.toLower().endsWith(".pdf"))
@@ -72,33 +70,33 @@ void Diagram::generate(QString& modelo, const QString& filePath, QDomElement& ro
 
     // Copia a imagem do QUADRO(bordas e linhas)
     QPoint target1(-100, -100);
-    QImage imagemquadro(":/Imagens/Diagram/Quadro.png");
-    painter.drawImage(target1, imagemquadro.scaled(2480, 3510, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    QImage frameImage(":/Imagens/Diagram/Quadro.png");
+    painter.drawImage(target1, frameImage.scaled(2480, 3510, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     // Declaração de variaveis
     int ax = 1410, ax2 = 340, ax3 = 1300, bx = 2300, by = 3300; // variaveis usadas nas coordenadas
     int c1 = 1410, c2 = 1520, c3 = 1660, p1 = 340, p2 = 440, p3 = 600; // variaveis usadas nas coordenadas dentro dos cortes dos modelos
 
     //--ABRE O XML DO MODELO
-    QDomDocument docModelo; // Abrir o arquivo xml
-    QDomElement rootModelo; // Guarda o elemento
+    QDomDocument modelDoc; // Abrir o arquivo xml
+    QDomElement modelRoot; // Guarda o elemento
 
-    QString endressXML = (QApplication::applicationDirPath() + "/Models/" + modelo + "/" + modelo + ".xml");
-    QFile file(endressXML);
+    QString xmlPath = (QApplication::applicationDirPath() + "/Models/" + modelName + "/" + modelName + ".xml");
+    QFile file(xmlPath);
 
     if (!file.open(QIODevice::ReadOnly | QFile::Text)) // Abre e testa se o arquivo XMl se foi aberto
     {
-        QMessageBox::critical(0, ("Critical Error"), QString("Esta Gema ainda nao possui projeto de Lapidacao\nCannot open file XML %1").arg(endressXML).toStdString().c_str());
+        QMessageBox::critical(0, ("Critical Error"), QString("Esta Gema ainda nao possui projectName de Lapidacao\nCannot open file XML %1").arg(xmlPath).toStdString().c_str());
         return; // finaliza a função
     } else {
-        if (!docModelo.setContent(&file)) // copia o arquivo Xml para QDomDocument doc e testa o parser Xml(foi copiado corretamente)
+        if (!modelDoc.setContent(&file)) // copia o arquivo Xml para QDomDocument doc e testa o parser Xml(foi copiado corretamente)
         {
-            QMessageBox::critical(0, ("Critical Error"), QString("Erro no Projeto de lapidação\nParsing error for file XML %1").arg(endressXML).toStdString().c_str());
+            QMessageBox::critical(0, ("Critical Error"), QString("Erro no Projeto de lapidação\nParsing error for file XML %1").arg(xmlPath).toStdString().c_str());
             file.close(); // Fecha o arquivo
             return; // finaliza a função
         }
         file.close(); // fecha o arquivo definitivamente
-        rootModelo = docModelo.documentElement(); // Ele acha o Tag pai Projeto
+        modelRoot = modelDoc.documentElement(); // Ele acha o Tag pai Projeto
     }
 
     // Set fonte
@@ -107,60 +105,60 @@ void Diagram::generate(QString& modelo, const QString& filePath, QDomElement& ro
     painter.setFont(font);
 
     // Le os cortes das facetas do XML e gera no diagrama
-    QDomNode Cut = rootModelo.firstChild().firstChild().firstChild().nextSiblingElement("Cut").firstChild().nextSiblingElement("Pavilion").firstChild();
-    int linha = 2215;
+    QDomNode Cut = modelRoot.firstChild().firstChild().firstChild().nextSiblingElement("Cut").firstChild().nextSiblingElement("Pavilion").firstChild();
+    int rowY = 2215;
     while (!Cut.isNull()) {
 
-        painter.drawText(p1, linha, bx, by, 0, Cut.toElement().attribute("vertice1"), &bounds);
+        painter.drawText(p1, rowY, bx, by, 0, Cut.toElement().attribute("vertice1"), &bounds);
         if (Cut.toElement().attribute("vertice2") == " ")
-            painter.drawText(p2, linha, bx, by, 0, Cut.toElement().attribute("vertice2"), &bounds);
+            painter.drawText(p2, rowY, bx, by, 0, Cut.toElement().attribute("vertice2"), &bounds);
         else
-            painter.drawText(p2, linha, bx, by, 0, Cut.toElement().attribute("vertice2") + "\260", &bounds);
+            painter.drawText(p2, rowY, bx, by, 0, Cut.toElement().attribute("vertice2") + "\260", &bounds);
 
-        painter.drawText(p3, linha, bx, by, 0, Cut.toElement().attribute("vertice3"), &bounds);
+        painter.drawText(p3, rowY, bx, by, 0, Cut.toElement().attribute("vertice3"), &bounds);
 
-        linha += 40;
+        rowY += 40;
         Cut = Cut.nextSibling();
     }
 
-    Cut = rootModelo.firstChild().firstChild().firstChild().nextSiblingElement("Cut").firstChild().nextSiblingElement("Crown").firstChild();
-    linha = 2215;
+    Cut = modelRoot.firstChild().firstChild().firstChild().nextSiblingElement("Cut").firstChild().nextSiblingElement("Crown").firstChild();
+    rowY = 2215;
     while (!Cut.isNull()) {
 
-        painter.drawText(c1, linha, bx, by, 0, Cut.toElement().attribute("vertice1"), &bounds);
+        painter.drawText(c1, rowY, bx, by, 0, Cut.toElement().attribute("vertice1"), &bounds);
         if (Cut.toElement().attribute("vertice2") == " ")
-            painter.drawText(c2, linha, bx, by, 0, Cut.toElement().attribute("vertice2"), &bounds);
+            painter.drawText(c2, rowY, bx, by, 0, Cut.toElement().attribute("vertice2"), &bounds);
         else
-            painter.drawText(c2, linha, bx, by, 0, Cut.toElement().attribute("vertice2") + "\260", &bounds);
+            painter.drawText(c2, rowY, bx, by, 0, Cut.toElement().attribute("vertice2") + "\260", &bounds);
 
-        painter.drawText(c3, linha, bx, by, 0, Cut.toElement().attribute("vertice3"), &bounds);
+        painter.drawText(c3, rowY, bx, by, 0, Cut.toElement().attribute("vertice3"), &bounds);
 
-        linha += 40;
-        Cut = Cut = Cut.nextSibling();
+        rowY += 40;
+        Cut = Cut.nextSibling();
     }
 
     // Copia a imagem do MODELO
     QPoint target2(220, 150);
-    QImage imagemmodelo(QApplication::applicationDirPath() + "/Models/" + modelo + "/" + modelo + ".png");
-    painter.drawImage(target2, imagemmodelo.scaled(2066, 1325, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    QImage modelImage(QApplication::applicationDirPath() + "/Models/" + modelName + "/" + modelName + ".png");
+    painter.drawImage(target2, modelImage.scaled(2066, 1325, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     // Copia a imagem do LOGO
     QPoint target3(1855, 20);
-    QImage imagemlogo(":/Imagens/Diagram/Logo.png");
-    painter.drawImage(target3, imagemlogo.scaled(380, 160, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    QImage logoImage(":/Imagens/Diagram/Logo.png");
+    painter.drawImage(target3, logoImage.scaled(380, 160, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     // Mostra os dados nas coordenadas indicadas;
     font.setPointSize(10);
     painter.setFont(font);
-    painter.drawText(ax2, 1650, bx, by, 0, "Projeto:  " + projeto, &bounds);
+    painter.drawText(ax2, 1650, bx, by, 0, "Projeto:  " + projectName, &bounds);
     painter.drawText(ax2, 1700, bx, by, 0, "Data:  " + root.firstChild().firstChild().nextSiblingElement("Date").toElement().text(), &bounds);
     painter.drawText(ax2, 1750, bx, by, 0, "Proprietário:  " + root.firstChild().firstChild().toElement().text(), &bounds);
-    painter.drawText(ax2, 1800, bx, by, 0, "Modelo:  " + modelo, &bounds);
+    painter.drawText(ax2, 1800, bx, by, 0, "Modelo:  " + modelName, &bounds);
     painter.drawText(ax2, 1850, bx, by, 0, "Peso Estimado:  " + child.firstChild().toElement().text() + "ct", &bounds);
     painter.drawText(ax2, 1900, bx, by, 0, "Aproveitamento:  " + child.firstChild().nextSiblingElement("Volume-Yield").toElement().text() + "%", &bounds);
-    painter.drawText(ax2, 1950, bx, by, 0, "Facetas:  " + rootModelo.firstChild().firstChild().firstChild().nextSiblingElement("Facets").toElement().text() + " + " + rootModelo.firstChild().firstChild().firstChild().nextSiblingElement("FacetsCintura").toElement().text() + " (cintura)", &bounds);
-    painter.drawText(ax2, 2000, bx, by, 0, "Index:  " + rootModelo.firstChild().firstChild().firstChild().toElement().text() + " divisões", &bounds);
-    painter.drawText(ax2, 2050, bx, by, 0, "R.I.:  " + rootModelo.firstChild().firstChild().firstChild().nextSiblingElement("RI").toElement().text(), &bounds);
+    painter.drawText(ax2, 1950, bx, by, 0, "Facetas:  " + modelRoot.firstChild().firstChild().firstChild().nextSiblingElement("Facets").toElement().text() + " + " + modelRoot.firstChild().firstChild().firstChild().nextSiblingElement("FacetsCintura").toElement().text() + " (cintura)", &bounds);
+    painter.drawText(ax2, 2000, bx, by, 0, "Index:  " + modelRoot.firstChild().firstChild().firstChild().toElement().text() + " divisões", &bounds);
+    painter.drawText(ax2, 2050, bx, by, 0, "R.I.:  " + modelRoot.firstChild().firstChild().firstChild().nextSiblingElement("RI").toElement().text(), &bounds);
 
     painter.drawText(ax, 1650, bx, by, 0, "Altura(H):  " + child.firstChild().nextSiblingElement("Measures").firstChild().nextSiblingElement("Total").toElement().text() + "mm", &bounds);
     painter.drawText(ax, 1700, bx, by, 0, "Coroa(C):  " + child.firstChild().nextSiblingElement("Measures").firstChild().toElement().text() + "mm", &bounds);
@@ -187,43 +185,43 @@ void Diagram::generate(QString& modelo, const QString& filePath, QDomElement& ro
 
     painter.drawText(1890, 185, bx, by, 0, "www.upf.br/3dgemas", &bounds);
 
-    QPoint targetupf(210, 3168);
-    QImage imagemupf(":/Imagens/upf.png");
-    painter.drawImage(targetupf, imagemupf.scaled(160, 120, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    QPoint upfPos(210, 3168);
+    QImage upfImage(":/Imagens/upf.png");
+    painter.drawImage(upfPos, upfImage.scaled(160, 120, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
-    QPoint targetufrgs(420, 3174);
-    QImage imagemufrgs(":/Imagens/ufrgs.png");
-    painter.drawImage(targetufrgs, imagemufrgs.scaled(191, 110, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    QPoint ufrgsPos(420, 3174);
+    QImage ufrgsImage(":/Imagens/ufrgs.png");
+    painter.drawImage(ufrgsPos, ufrgsImage.scaled(191, 110, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
-    QPoint targetctp(650, 3150);
-    QImage imagemctp(":/Imagens/ctp.png");
-    painter.drawImage(targetctp, imagemctp.scaled(168, 143, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    QPoint ctpPos(650, 3150);
+    QImage ctpImage(":/Imagens/ctp.png");
+    painter.drawImage(ctpPos, ctpImage.scaled(168, 143, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     painter.drawText(780, 3250, bx, by, 0, "www.upf.br/ctpedras", &bounds);
 
-    QPoint targetsebrae(1250, 3208);
-    QImage imagemsebrae(":/Imagens/sebrae.png");
-    painter.drawImage(targetsebrae, imagemsebrae.scaled(160, 83, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    QPoint sebraePos(1250, 3208);
+    QImage sebraeImage(":/Imagens/sebrae.png");
+    painter.drawImage(sebraePos, sebraeImage.scaled(160, 83, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
-    QPoint targetfinep(1450, 3208);
-    QImage imagemfinep(":/Imagens/finep.png");
-    painter.drawImage(targetfinep, imagemfinep.scaled(189, 70, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    QPoint finepPos(1450, 3208);
+    QImage finepImage(":/Imagens/finep.png");
+    painter.drawImage(finepPos, finepImage.scaled(189, 70, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
-    QPoint targetMCT(1675, 3228);
-    QImage imagemMCT(":/Imagens/MCT.png");
-    painter.drawImage(targetMCT, imagemMCT.scaled(357, 53, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    QPoint mctPos(1675, 3228);
+    QImage mctImage(":/Imagens/MCT.png");
+    painter.drawImage(mctPos, mctImage.scaled(357, 53, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
-    QPoint targetcnpq(2080, 3208);
-    QImage imagemcnpq(":/Imagens/cnpq.png");
-    painter.drawImage(targetcnpq, imagemcnpq.scaled(171, 75, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    QPoint cnpqPos(2080, 3208);
+    QImage cnpqImage(":/Imagens/cnpq.png");
+    painter.drawImage(cnpqPos, cnpqImage.scaled(171, 75, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     // Pagina 2 - Diagrama Pré-Forma
     printer.newPage();
 
     // Copia a imagem do QUADRO(bordas e linhas)
     QPoint target10(-100, -100);
-    QImage imagemquadropre(":/Imagens/Diagram/Quadro_preforma.png");
-    painter.drawImage(target10, imagemquadropre.scaled(2480, 3510, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    QImage preShapeFrameImage(":/Imagens/Diagram/Quadro_preforma.png");
+    painter.drawImage(target10, preShapeFrameImage.scaled(2480, 3510, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     // Copia as imagens da pre-formado viewer e desenha no diagrama
     QPoint target11(200, 250);
@@ -239,18 +237,18 @@ void Diagram::generate(QString& modelo, const QString& filePath, QDomElement& ro
     painter.drawImage(target14, img4.scaled(1000, 1000, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     // Copia a imagem do LOGO p/ pag. 2
-    painter.drawImage(target3, imagemlogo.scaled(380, 160, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    painter.drawImage(target3, logoImage.scaled(380, 160, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     font.setPointSize(10);
     painter.setFont(font);
-    painter.drawText(ax2, 2580, bx, by, 0, "Projeto:  " + projeto, &bounds);
+    painter.drawText(ax2, 2580, bx, by, 0, "Projeto:  " + projectName, &bounds);
     painter.drawText(ax2, 2630, bx, by, 0, "Data:  " + root.firstChild().firstChild().nextSiblingElement("Date").toElement().text(), &bounds);
     painter.drawText(ax2, 2680, bx, by, 0, "Proprietário:  " + root.firstChild().firstChild().toElement().text(), &bounds);
-    painter.drawText(ax2, 2730, bx, by, 0, "Modelo:  " + modelo, &bounds);
+    painter.drawText(ax2, 2730, bx, by, 0, "Modelo:  " + modelName, &bounds);
     painter.drawText(ax2, 2780, bx, by, 0, "Identificação:  " + root.firstChild().firstChild().nextSiblingElement("GemIdentity").toElement().text(), &bounds);
     painter.drawText(ax2, 2830, bx, by, 0, "Peso Gema Bruta:  " + root.firstChild().firstChild().nextSiblingElement("Weight").toElement().text() + " g", &bounds);
-    painter.drawText(ax2, 2880, bx, by, 0, "Ângulo Coroa:  " + rootModelo.firstChild().firstChild().nextSiblingElement("MeasuresPreform").firstChild().toElement().text() + "\260", &bounds);
-    painter.drawText(ax2, 2930, bx, by, 0, "Ângulo Pavilhão:  " + rootModelo.firstChild().firstChild().nextSiblingElement("MeasuresPreform").firstChild().nextSiblingElement("AnglePavilion").toElement().text() + "\260", &bounds);
+    painter.drawText(ax2, 2880, bx, by, 0, "Ângulo Coroa:  " + modelRoot.firstChild().firstChild().nextSiblingElement("MeasuresPreform").firstChild().toElement().text() + "\260", &bounds);
+    painter.drawText(ax2, 2930, bx, by, 0, "Ângulo Pavilhão:  " + modelRoot.firstChild().firstChild().nextSiblingElement("MeasuresPreform").firstChild().nextSiblingElement("AnglePavilion").toElement().text() + "\260", &bounds);
 
     painter.drawText(ax3, 2580, bx, by, 0, "Altura(H):  " + child.firstChild().nextSiblingElement("Measures").firstChild().nextSiblingElement("Preform").firstChild().nextSiblingElement("Total").toElement().text() + "mm", &bounds);
     painter.drawText(ax3, 2630, bx, by, 0, "Coroa(C):  " + child.firstChild().nextSiblingElement("Measures").firstChild().nextSiblingElement("Preform").firstChild().toElement().text() + "mm", &bounds);
@@ -273,23 +271,14 @@ void Diagram::generate(QString& modelo, const QString& filePath, QDomElement& ro
 
     painter.drawText(1890, 185, bx, by, 0, "www.upf.br/3dgemas", &bounds);
 
-    painter.drawImage(targetupf, imagemupf.scaled(160, 120, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-    painter.drawImage(targetufrgs, imagemufrgs.scaled(191, 110, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-    painter.drawImage(targetctp, imagemctp.scaled(168, 143, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    painter.drawImage(upfPos, upfImage.scaled(160, 120, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    painter.drawImage(ufrgsPos, ufrgsImage.scaled(191, 110, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    painter.drawImage(ctpPos, ctpImage.scaled(168, 143, Qt::KeepAspectRatio, Qt::SmoothTransformation));
     painter.drawText(780, 3250, bx, by, 0, "www.upf.br/ctpedras", &bounds);
-    painter.drawImage(targetsebrae, imagemsebrae.scaled(160, 83, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-    painter.drawImage(targetfinep, imagemfinep.scaled(189, 70, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-    painter.drawImage(targetMCT, imagemMCT.scaled(357, 53, Qt::KeepAspectRatio, Qt::SmoothTransformation));
-    painter.drawImage(targetcnpq, imagemcnpq.scaled(171, 75, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    painter.drawImage(sebraePos, sebraeImage.scaled(160, 83, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    painter.drawImage(finepPos, finepImage.scaled(189, 70, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    painter.drawImage(mctPos, mctImage.scaled(357, 53, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    painter.drawImage(cnpqPos, cnpqImage.scaled(171, 75, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     painter.end();
-
-    // Abre o PDF
-#ifdef WIN32
-    ShellExecute(NULL, L"open", LPWSTR(outputFilePath.utf16()), NULL, NULL, SW_SHOWNORMAL);
-#else
-    QProcess process;
-    process.startDetached("kfmclient exec " + outputFilePath);
-    process.waitForStarted();
-#endif
 }

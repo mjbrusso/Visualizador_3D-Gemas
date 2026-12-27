@@ -26,8 +26,7 @@
 //
 //  Autores: Alexandre Lazaretti Zanatta, Álvaro Postal, Evandro Luis Viapiana, Eduardo Presser de Souza, Gildomar Borges Severo, Juliano Tonezer da Silva, Léo Afraneo Hartmann, Marcos José Brusso, Pedro Luiz Juchem, Victor Billy da Silva.
 
-#ifndef FACE_H
-#define FACE_H
+#pragma once
 
 //
 #include "point3d.hpp"
@@ -40,4 +39,3 @@ public:
     Point3D normal;
     Point3D vertices[3];
 };
-#endif

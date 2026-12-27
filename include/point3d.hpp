@@ -26,8 +26,7 @@
 //
 //  Autores: Alexandre Lazaretti Zanatta, Álvaro Postal, Evandro Luis Viapiana, Eduardo Presser de Souza, Gildomar Borges Severo, Juliano Tonezer da Silva, Léo Afraneo Hartmann, Marcos José Brusso, Pedro Luiz Juchem, Victor Billy da Silva.
 
-#ifndef POINT3D_H
-#define POINT3D_H
+#pragma once
 
 //
 #include <GL/gl.h>
@@ -37,46 +36,45 @@
 class Point3D {
 
 public:
-    Point3D() { }
+    Point3D() = default;
 
     void setX(GLfloat newX)
     {
-        x = newX;
+        x_ = newX;
     }
 
-    GLfloat getX() const
+    [[nodiscard]] GLfloat getX() const
     {
-        return x;
+        return x_;
     }
 
     void setY(GLfloat newY)
     {
-        y = newY;
+        y_ = newY;
     }
 
-    GLfloat getY() const
+    [[nodiscard]] GLfloat getY() const
     {
-        return y;
+        return y_;
     }
 
     void setZ(GLfloat newZ)
     {
-        z = newZ;
+        z_ = newZ;
     }
 
-    GLfloat getZ() const
+    [[nodiscard]] GLfloat getZ() const
     {
-        return z;
+        return z_;
     }
 
-    QString toString() const
+    [[nodiscard]] QString toString() const
     {
-        return "X= " + QString::number(x, 'f', 1) + " Y= " + QString::number(y, 'f', 1) + " Z= " + QString::number(z, 'f', 1);
+        return "X= " + QString::number(x_, 'f', 1) + " Y= " + QString::number(y_, 'f', 1) + " Z= " + QString::number(z_, 'f', 1);
     }
 
 private:
-    GLfloat x;
-    GLfloat y;
-    GLfloat z;
+    GLfloat x_ = 0.0f;
+    GLfloat y_ = 0.0f;
+    GLfloat z_ = 0.0f;
 };
-#endif

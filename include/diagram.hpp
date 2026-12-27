@@ -26,8 +26,7 @@
 //
 //  Autores: Alexandre Lazaretti Zanatta, Álvaro Postal, Evandro Luis Viapiana, Eduardo Presser de Souza, Gildomar Borges Severo, Juliano Tonezer da Silva, Léo Afraneo Hartmann, Marcos José Brusso, Pedro Luiz Juchem, Victor Billy da Silva.
 
-#ifndef DIAGRAM_H
-#define DIAGRAM_H
+#pragma once
 
 #ifdef WIN32
 #include <Windows.h>
@@ -48,7 +47,5 @@
 class Diagram {
 
 public:
-    static void generate(QString& modelo, const QString& filePath, QDomElement& root, QDomNode& child, QImage& img1, QImage& img2, QImage& img3, QImage& img4);
+    static void generate(QString& modelName, const QString& filePath, QDomElement& root, QDomNode& child, QImage& img1, QImage& img2, QImage& img3, QImage& img4);
 };
-
-#endif // DIAGRAM_H

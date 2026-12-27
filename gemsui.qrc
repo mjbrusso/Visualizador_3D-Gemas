@@ -1,0 +1,27 @@
+<RCC>
+    <qresource prefix="/themes">
+        <file alias="gems-light.qss">themes/gems-light.qss</file>
+        <file alias="gems-dark.qss">themes/gems-dark.qss</file>
+        <file alias="check.svg">themes/check.svg</file>
+    </qresource>
+    <qresource prefix="/icons">
+        <file alias="open.svg">icons/open.svg</file>
+        <file alias="diagram.svg">icons/diagram.svg</file>
+        <file alias="axes.svg">icons/axes.svg</file>
+        <file alias="zoom-in.svg">icons/zoom-in.svg</file>
+        <file alias="zoom-out.svg">icons/zoom-out.svg</file>
+        <file alias="solid.svg">icons/solid.svg</file>
+        <file alias="points.svg">icons/points.svg</file>
+        <file alias="wireframe.svg">icons/wireframe.svg</file>
+        <file alias="solid-wire.svg">icons/solid-wire.svg</file>
+        <file alias="reset.svg">icons/reset.svg</file>
+        <file alias="gem.svg">icons/gem.svg</file>
+        <file alias="blob.svg">icons/blob.svg</file>
+        <file alias="facets.svg">icons/facets.svg</file>
+        <file alias="exit.svg">icons/exit.svg</file>
+        <file alias="close.svg">icons/close.svg</file>
+    </qresource>
+    <qresource prefix="/docs">
+        <file alias="LICENCE.TXT">LICENCE.TXT</file>
+    </qresource>
+</RCC>

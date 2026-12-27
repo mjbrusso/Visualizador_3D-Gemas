@@ -27,14 +27,14 @@ O artigo abaixo descreve a geração de diagramas de execução para orientar o 
 
 - CMake 3.16 ou superior.
 - Compilador C++ com suporte a C++17.
-- Qt 6 com os módulos Core, Gui, Widgets, OpenGL, OpenGLWidgets, Xml e PrintSupport.
+- Qt 6 com os módulos Core, Gui, Widgets, OpenGL, OpenGLWidgets, Svg, Xml e PrintSupport.
 - OpenGL e GLU.
 
 No Debian ou Ubuntu, um conjunto inicial de dependências pode ser instalado com:
 
 ```bash
 sudo apt update
-sudo apt install build-essential cmake qt6-base-dev libgl1-mesa-dev libglu1-mesa-dev
+sudo apt install build-essential cmake ninja-build qt6-base-dev qt6-svg-dev libgl1-mesa-dev libglu1-mesa-dev
 ```
 
 O nome e a disponibilidade dos pacotes podem variar entre versões e distribuições. O projeto usa CMake para localizar Qt 6, OpenGL e GLU; se alguma dependência não for encontrada, instale os pacotes de desenvolvimento correspondentes à sua plataforma.
@@ -128,11 +128,13 @@ Os diretórios `Gem/`, `Models/` e `translations/` são copiados para a saída d
 .
 ├── CMakeLists.txt       # Configuração de compilação
 ├── Gem/                 # Projetos de gemas em XML
-├── Imagens/             # Ícones e imagens da interface/diagramas
+├── icons/               # Ícones SVG da interface
+├── Imagens/             # Imagens da interface/diagramas
 ├── include/             # Cabeçalhos C++
 ├── Models/              # Dados de modelos de lapidação (quando disponíveis)
 ├── resources/           # Recursos Qt
 ├── src/                 # Implementação C++
+├── themes/              # Folhas de estilo QSS (temas claro e escuro)
 ├── translations/        # Traduções Qt
 └── ui/                  # Interfaces Qt Designer
 ```

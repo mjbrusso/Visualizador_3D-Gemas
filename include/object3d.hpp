@@ -26,8 +26,7 @@
 //
 //  Autores: Alexandre Lazaretti Zanatta, Álvaro Postal, Evandro Luis Viapiana, Eduardo Presser de Souza, Gildomar Borges Severo, Juliano Tonezer da Silva, Léo Afraneo Hartmann, Marcos José Brusso, Pedro Luiz Juchem, Victor Billy da Silva.
 
-#ifndef OBJECT3D_H
-#define OBJECT3D_H
+#pragma once
 
 #include "face.hpp"
 #include "point3d.hpp"
@@ -57,100 +56,99 @@ public:
 
     void setAngle(Point3D newAngle)
     {
-        angle = newAngle;
+        angle_ = newAngle;
     }
 
     [[nodiscard]] Point3D getAngle() const
     {
-        return angle;
+        return angle_;
     }
 
     void setScale(Point3D newScale)
     {
-        scale = newScale;
+        scale_ = newScale;
     }
 
     [[nodiscard]] Point3D getScale() const
     {
-        return scale;
+        return scale_;
     }
 
     void setColor(QColor newColor)
     {
-        color = newColor;
+        color_ = newColor;
     }
 
     [[nodiscard]] QColor getColor() const
     {
-        return color;
+        return color_;
     }
 
     void setDimension(Point3D newDimension)
     {
-        dimension = newDimension;
+        dimension_ = newDimension;
         draw();
     }
 
     [[nodiscard]] Point3D getDimension() const
     {
-        return dimension;
+        return dimension_;
     }
 
     void setFormFaces(Face* newFormFaces)
     {
-        formFaces = newFormFaces;
+        formFaces_ = newFormFaces;
     }
 
-    [[nodiscard]] Face* getFormFaces()
+    [[nodiscard]] Face* getFormFaces() const
     {
-        return formFaces;
+        return formFaces_;
     }
 
     void setTypePreview(TypePreview newTypePreview)
     {
-        typePreview = newTypePreview;
+        typePreview_ = newTypePreview;
     }
 
     [[nodiscard]] TypePreview getTypePreview() const
     {
-        return typePreview;
+        return typePreview_;
     }
 
     void setVisible(bool newVisible)
     {
-        visible = newVisible;
+        visible_ = newVisible;
     }
 
     [[nodiscard]] bool getVisible() const
     {
-        return visible;
+        return visible_;
     }
 
     void setNumFaces(GLint newNumFaces)
     {
-        numFaces = newNumFaces;
+        numFaces_ = newNumFaces;
     }
 
     [[nodiscard]] GLint getNumFaces() const
     {
-        return numFaces;
+        return numFaces_;
     }
 
     void setSigma(double value)
     {
-        sigma = value;
+        sigma_ = value;
     }
 
 private:
-    QColor color;
-    Point3D angle;
-    Point3D scale;
-    Point3D dimension;
-    Face* formFaces;
-    TypePreview typePreview;
-    bool visible;
-    float alpha;
-    GLint numFaces;
-    double sigma;
+    QColor color_;
+    Point3D angle_;
+    Point3D scale_;
+    Point3D dimension_;
+    Face* formFaces_ = nullptr;
+    TypePreview typePreview_ = solidAndWire;
+    bool visible_ = true;
+    float alpha_ = 1.0f;
+    GLint numFaces_ = 0;
+    double sigma_ = 0.0;
 };
-#endif
